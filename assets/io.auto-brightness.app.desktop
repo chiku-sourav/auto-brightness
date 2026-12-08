@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Auto-Brightness
+Comment=Adjust screen brightness and color temperature automatically from ambient webcam light
+Exec=auto-brightness --minimized
+Icon=weather-clear
+Terminal=false
+Categories=Utility;Settings;DesktopSettings;
+StartupNotify=false
+X-KDE-Wayland-Interfaces=org_kde_kwin_nightlight

@@ -1,0 +1,40 @@
+[package]
+name = "ab-display"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ab-core = { path = "../core" }
+ddc-hi = { workspace = true }
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ddc-hi = { workspace = true, features = ["ddc-i2c"] }
+libc.workspace = true
+wayland-client.workspace = true
+wayland-protocols-wlr.workspace = true
+x11rb.workspace = true
+zbus.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+ddc-hi = { workspace = true, features = ["ddc-winapi"] }
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_Variant",
+    "Win32_System_Wmi",
+    "Win32_UI_ColorSystem",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation.workspace = true
+core-graphics.workspace = true
+ddc-hi = { workspace = true, features = ["ddc-macos"] }
+libloading.workspace = true

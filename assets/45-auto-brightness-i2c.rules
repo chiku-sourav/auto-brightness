@@ -1,0 +1,7 @@
+# Allow members of the `i2c` group to read/write external monitor DDC/CI buses without root.
+# Install:
+#   sudo cp 45-auto-brightness-i2c.rules /etc/udev/rules.d/
+#   sudo groupadd -f i2c && sudo usermod -aG i2c $USER
+#   sudo modprobe i2c-dev
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
