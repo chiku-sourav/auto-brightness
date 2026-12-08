@@ -5,7 +5,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=%h/.cargo/bin/auto-brightness --minimized
+ExecStart=/usr/bin/auto-brightness --minimized
 Restart=on-failure
 RestartSec=5
 

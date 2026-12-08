@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.autobrightness.app</id>
+  <name>Auto-Brightness</name>
+  <summary>Adjust screen brightness and color temperature automatically using your webcam</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <developer id="io.autobrightness">
+    <name>Auto-Brightness Contributors</name>
+  </developer>
+  <launchable type="desktop-id">io.autobrightness.app.desktop</launchable>
+  <description>
+    <p>
+      Auto-Brightness periodically samples ambient room light using your laptop webcam,
+      applies exposure-aware luminance estimation and a customizable calibration curve,
+      and smoothly adjusts built-in laptop panels, external DDC/CI monitors, and optional
+      color temperature or software dimming overlays.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/chiku-sourav/auto-brightness</url>
+  <provides>
+    <binary>auto-brightness</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-08"/>
+  </releases>
+</component>

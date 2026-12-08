@@ -1,5 +1,7 @@
 use crate::error::{PlatformError, Result};
 use auto_launch::{AutoLaunch, AutoLaunchBuilder};
+use std::ffi::OsString;
+use std::path::PathBuf;
 
 #[cfg(target_os = "linux")]
 use auto_launch::LinuxLaunchMode;
@@ -8,16 +10,38 @@ use auto_launch::MacOSLaunchMode;
 #[cfg(target_os = "windows")]
 use auto_launch::WindowsEnableMode;
 
+fn resolve_launch_executable_with(
+    appimage_env: Option<OsString>,
+    current_exe: std::io::Result<PathBuf>,
+) -> Result<String> {
+    #[cfg(target_os = "linux")]
+    if let Some(appimage_val) = appimage_env {
+        let p = PathBuf::from(&appimage_val);
+        if !appimage_val.is_empty() && p.is_absolute() {
+            return p
+                .into_os_string()
+                .into_string()
+                .map_err(|_| PlatformError::Autostart("non-UTF8 APPIMAGE path".into()));
+        }
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = appimage_env;
+
+    let exe_path = current_exe.map_err(|e| PlatformError::Autostart(e.to_string()))?;
+    exe_path
+        .into_os_string()
+        .into_string()
+        .map_err(|_| PlatformError::Autostart("non-UTF8 executable path".into()))
+}
+
 fn build_auto_launch() -> Result<AutoLaunch> {
-    let exe_path = std::env::current_exe().map_err(|e| PlatformError::Autostart(e.to_string()))?;
-    let exe_str = exe_path
-        .to_str()
-        .ok_or_else(|| PlatformError::Autostart("non-UTF8 executable path".into()))?;
+    let exe_str =
+        resolve_launch_executable_with(std::env::var_os("APPIMAGE"), std::env::current_exe())?;
 
     let mut builder = AutoLaunchBuilder::new();
     builder
         .set_app_name("auto-brightness")
-        .set_app_path(exe_str)
+        .set_app_path(&exe_str)
         .set_args(&["--minimized"]);
 
     #[cfg(target_os = "linux")]
@@ -53,4 +77,33 @@ pub fn sync_autostart(enabled: bool) -> Result<()> {
             .map_err(|e| PlatformError::Autostart(e.to_string()))?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn resolves_current_exe_when_not_in_appimage() {
+        let resolved = resolve_launch_executable_with(
+            None,
+            Ok(PathBuf::from("/usr/bin/auto-brightness")),
+        )
+        .unwrap();
+        assert_eq!(resolved, "/usr/bin/auto-brightness");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn prefers_appimage_env_path_over_ephemeral_mount_exe() {
+        let resolved = resolve_launch_executable_with(
+            Some(OsString::from("/home/user/Applications/Auto-Brightness.AppImage")),
+            Ok(PathBuf::from("/tmp/.mount_auto-b12345/usr/bin/auto-brightness")),
+        )
+        .unwrap();
+        assert_eq!(
+            resolved,
+            "/home/user/Applications/Auto-Brightness.AppImage"
+        );
+    }
 }

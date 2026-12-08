@@ -162,7 +162,7 @@ fn main() -> anyhow::Result<()> {
 
             let native_options = eframe::NativeOptions {
                 viewport: egui::ViewportBuilder::default()
-                    .with_app_id("io.auto-brightness.app")
+                    .with_app_id("io.autobrightness.app")
                     .with_title("Auto-Brightness")
                     .with_inner_size([800.0, 580.0])
                     .with_min_inner_size([620.0, 420.0])

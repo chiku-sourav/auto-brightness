@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="70%" stop-color="#FFB703"/>
+      <stop offset="100%" stop-color="#FB8500"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#181B22"/>
+  <g stroke="#FFCA3A" stroke-width="7" stroke-linecap="round">
+    <line x1="64" y1="22" x2="64" y2="34"/>
+    <line x1="64" y1="94" x2="64" y2="106"/>
+    <line x1="22" y1="64" x2="34" y2="64"/>
+    <line x1="94" y1="64" x2="106" y2="64"/>
+    <line x1="34.3" y1="34.3" x2="42.8" y2="42.8"/>
+    <line x1="85.2" y1="85.2" x2="93.7" y2="93.7"/>
+    <line x1="93.7" y1="34.3" x2="85.2" y2="42.8"/>
+    <line x1="42.8" y1="85.2" x2="34.3" y2="93.7"/>
+  </g>
+  <circle cx="64" cy="64" r="22" fill="url(#sunGlow)"/>
+</svg>

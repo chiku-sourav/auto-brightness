@@ -44,7 +44,9 @@ jobs:
             libxrandr-dev \
             libxcursor-dev \
             libxi-dev \
-            libgl1-mesa-dev
+            libgl1-mesa-dev \
+            desktop-file-utils \
+            appstream
 
       - name: Run workspace unit tests
         run: cargo test --workspace
@@ -54,3 +56,62 @@ jobs:
 
       - name: Build release binary
         run: cargo build --release --bin auto-brightness
+
+      - name: Build Linux AppImage
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          curl -fsSL -o /tmp/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+          APPIMAGETOOL=/tmp/appimagetool ./scripts/build-appimage.sh --skip-build
+
+      - name: Upload AppImage artifact
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Auto-Brightness-x86_64-AppImage
+          path: dist/*.AppImage
+
+  fedora-rpm:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Fedora build and packaging dependencies
+        run: |
+          dnf install -y \
+            rust \
+            cargo \
+            gcc \
+            pkgconf-pkg-config \
+            systemd-devel \
+            dbus-devel \
+            wayland-devel \
+            libxkbcommon-devel \
+            libX11-devel \
+            libXrandr-devel \
+            libXcursor-devel \
+            libXi-devel \
+            mesa-libGL-devel \
+            rpm-build \
+            desktop-file-utils \
+            appstream \
+            findutils
+
+      - name: Run workspace unit tests on Fedora
+        run: cargo test --workspace
+
+      - name: Build Fedora RPM package
+        run: |
+          ./scripts/build-rpm.sh
+          rpm -qlp dist/*.rpm
+
+      - name: Upload Fedora RPM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-brightness-fedora-rpm
+          path: dist/*.rpm
