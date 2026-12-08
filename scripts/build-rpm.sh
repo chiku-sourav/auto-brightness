@@ -29,8 +29,9 @@ if [[ ! -x "$BIN_PATH" ]]; then
   exit 1
 fi
 
-TOPDIR="$ROOT_DIR/target/rpmbuild"
-rm -rf "$TOPDIR"
+# rpmbuild fails internally if _topdir contains spaces (e.g. "Sourav Ghosh").
+TOPDIR="$(mktemp -d /tmp/ab-rpmbuild-XXXXXX)"
+trap 'rm -rf "$TOPDIR"' EXIT
 mkdir -p "$TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 
 cp "$BIN_PATH" "$TOPDIR/SOURCES/auto-brightness"

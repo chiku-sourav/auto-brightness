@@ -25,13 +25,13 @@ external DDC/CI monitors, and optional color temperature or dimming overlays.
 # Built via Cargo before invoking rpmbuild
 
 %install
-install -Dm755 %{_sourcedir}/auto-brightness %{buildroot}%{_bindir}/auto-brightness
-install -Dm644 %{_sourcedir}/io.autobrightness.app.desktop %{buildroot}%{_datadir}/applications/io.autobrightness.app.desktop
-install -Dm644 %{_sourcedir}/io.autobrightness.app.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.autobrightness.app.svg
-install -Dm644 %{_sourcedir}/io.autobrightness.app.metainfo.xml %{buildroot}%{_datadir}/metainfo/io.autobrightness.app.metainfo.xml
-install -Dm644 %{_sourcedir}/45-auto-brightness-i2c.rules %{buildroot}%{_udevrulesdir}/45-auto-brightness-i2c.rules
-install -Dm644 %{_sourcedir}/auto-brightness.service %{buildroot}%{_userunitdir}/auto-brightness.service
-install -Dm644 %{_sourcedir}/README.md %{buildroot}%{_docdir}/%{name}/README.md
+install -Dm755 "%{_sourcedir}/auto-brightness" "%{buildroot}%{_bindir}/auto-brightness"
+install -Dm644 "%{_sourcedir}/io.autobrightness.app.desktop" "%{buildroot}%{_datadir}/applications/io.autobrightness.app.desktop"
+install -Dm644 "%{_sourcedir}/io.autobrightness.app.svg" "%{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.autobrightness.app.svg"
+install -Dm644 "%{_sourcedir}/io.autobrightness.app.metainfo.xml" "%{buildroot}%{_datadir}/metainfo/io.autobrightness.app.metainfo.xml"
+install -Dm644 "%{_sourcedir}/45-auto-brightness-i2c.rules" "%{buildroot}%{_udevrulesdir}/45-auto-brightness-i2c.rules"
+install -Dm644 "%{_sourcedir}/auto-brightness.service" "%{buildroot}%{_userunitdir}/auto-brightness.service"
+install -Dm644 "%{_sourcedir}/README.md" "%{buildroot}%{_docdir}/%{name}/README.md"
 
 %check
 if command -v desktop-file-validate >/dev/null 2>&1; then
